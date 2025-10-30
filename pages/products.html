@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Danh sách sản phẩm</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8f5e9 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #66bb6a 0%, #4CAF50 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .product-count {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        .products-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .products-table thead {
+            background: linear-gradient(135deg, #66bb6a 0%, #4CAF50 100%);
+            color: white;
+        }
+
+        .products-table th {
+            padding: 18px 15px;
+            text-align: left;
+            font-weight: bold;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .products-table th:first-child {
+            width: 80px;
+            text-align: center;
+        }
+
+        .products-table th:nth-child(2) {
+            width: 140px;
+            text-align: center;
+        }
+
+        .products-table tbody tr {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #e8f5e9;
+        }
+
+        .products-table tbody tr:hover {
+            background-color: #f1f8f4;
+            transform: scale(1.005);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .products-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .products-table td {
+            padding: 20px 15px;
+            vertical-align: middle;
+        }
+
+        .products-table td:first-child {
+            text-align: center;
+            font-weight: bold;
+            color: #2e7d32;
+            font-size: 20px;
+        }
+
+        .product-image-cell {
+            text-align: center;
+        }
+
+        .product-image {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 3px solid #e8f5e9;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        .product-image:hover {
+            transform: scale(1.2);
+            border-color: #4CAF50;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+            z-index: 10;
+        }
+
+        .product-name {
+            font-weight: bold;
+            color: #2e7d32;
+            font-size: 17px;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .product-detail {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            .products-table th,
+            .products-table td {
+                padding: 12px 8px;
+            }
+
+            .product-image {
+                width: 80px;
+                height: 80px;
+            }
+
+            .product-name {
+                font-size: 15px;
+            }
+
+            .product-detail {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Danh sách Sản phẩm</h1>
+            <p class="subtitle">Products Collection from XML</p>
+        </header>
+
+        <div class="content">
+            <div class="product-count">Tổng số sản phẩm: 5</div>
+            
+            <table class="products-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Images</th>
+                        <th>Descriptions</th>
+                    </tr>
+                </thead>
+                <tbody id="productsTableBody">
+                    <!-- Dữ liệu sẽ được load bằng JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Dữ liệu từ XML file
+        const productsData = [
+            {
+                id: "1",
+                name: "Where's Spot?",
+                detail: "With its bold blue cover, this board product edition of Eric Hill's classic story featuring everyone's favorite puppy is just as iconic as the first lift-the-flap edition.",
+                image: "https://images-na.ssl-images-amazon.com/images/I/81KAMv9wetL._AC_UL160_SR160,160_.jpg"
+            },
+            {
+                id: "2",
+                name: "Lansinoh Stay Dry Disposable Nursing Pads",
+                detail: "SUPERIOR ABSORBENCY FOR EXTRA CONFIDENCE - These pads absorb 20 times their weight to keep you confident and dry day and night RECOMMENDED BY MOMS - Convenient, easy to use, and very absorbent, Lansinoh nursing pads have an InvisiLock core to instantly capture and disperse moisture",
+                image: "https://images-na.ssl-images-amazon.com/images/I/71e0wNZ3ZQL._AC_UL160_SR160,160_.jpg"
+            },
+            {
+                id: "3",
+                name: "Goodnight Moon",
+                detail: "In a great green room, tucked away in bed, is a little bunny. \"Goodnight room, goodnight moon.\" And to all the familiar things in the softly lit room—to the picture of the three little bears sitting on chairs, to the clocks and his socks, to the mittens and the kittens, to everything one by one—the little bunny says goodnight.",
+                image: "https://images-na.ssl-images-amazon.com/images/I/81t-IstQ+ZL._AC_UL232_SR232,232_.jpg"
+            },
+            {
+                id: "4",
+                name: "The Very Hungry Caterpillar",
+                detail: "THE all-time classic picture product, from generation to generation, sold somewhere in the world every 30 seconds! A sturdy and beautiful product to give as a gift for new babies, baby showers, birthdays, and other new beginnings!",
+                image: "https://images-na.ssl-images-amazon.com/images/I/91vnzZO5yPL._AC_UL232_SR232,232_.jpg"
+            },
+            {
+                id: "5",
+                name: "Brown Bear, Brown Bear, What Do You See?",
+                detail: "A big happy frog, a plump purple cat, a handsome blue horse, and a soft yellow duck--all parade across the pages of this delightful product. Children will immediately respond to Eric Carle's flat, boldly colored collages. Combined with Bill Martin's singsong text, they create unforgettable images of these endearing animals.",
+                image: "https://images-na.ssl-images-amazon.com/images/I/81kZ3Gl3WKL._AC_UL254_SR254,254_.jpg"
+            }
+        ];
+
+        // Hàm load dữ liệu vào bảng
+        function loadProducts() {
+            const tbody = document.getElementById('productsTableBody');
+            
+            productsData.forEach(product => {
+                // Tạo row
+                const tr = document.createElement('tr');
+                
+                // Cell ID
+                const tdId = document.createElement('td');
+                tdId.textContent = product.id;
+                tr.appendChild(tdId);
+                
+                // Cell Image
+                const tdImage = document.createElement('td');
+                tdImage.className = 'product-image-cell';
+                const img = document.createElement('img');
+                img.src = product.image;
+                img.alt = product.name;
+                img.className = 'product-image';
+                img.onerror = function() {
+                    this.src = 'https://via.placeholder.com/120?text=No+Image';
+                };
+                tdImage.appendChild(img);
+                tr.appendChild(tdImage);
+                
+                // Cell Info
+                const tdInfo = document.createElement('td');
+                const divName = document.createElement('div');
+                divName.className = 'product-name';
+                divName.textContent = product.name;
+                const divDetail = document.createElement('div');
+                divDetail.className = 'product-detail';
+                divDetail.textContent = product.detail;
+                tdInfo.appendChild(divName);
+                tdInfo.appendChild(divDetail);
+                tr.appendChild(tdInfo);
+                
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Load khi trang sẵn sàng
+        document.addEventListener('DOMContentLoaded', loadProducts);
+    </script>
+</body>
+</html>

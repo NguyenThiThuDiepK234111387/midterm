@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Thu Diệp</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 🅐 PHẦN HEADER -->
+    <header class="header">        
+        <div id="container">  
+            <ul>
+                <li><a href="#" onclick="loadPage('pages/aboutme.html')">About me</a></li>
+                <li><a href="#">Form & JavaScript</a>
+                    <ul id="xoxuong1">
+                        <li><a href="#" onclick="loadPage('pages/products.html')">Products</a></li>
+                        <li><a href="#" onclick="loadPage('pages/employees.html')">Employees</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">API and External</a>
+                    <ul id="xoxuong2">
+                        <li><a href="#" onclick="loadPage('pages/weatherapi.html')">Weather API</a></li>
+                        <li><a href="#" onclick="loadPage('pages/rss.html')">RSS</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" onclick="loadPage('pages/loginlogout.html')">Login/Logout</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- 🅑 Layout chính -->
+    <div class="main-container">
+        <!-- SIDEBAR TRÁI - PHẦN B -->
+         <aside class="sidebar sidebar-left">
+            <iframe src="pages/vietlot.html" frameborder="0" style="width: 100%; height: 100%; border: none;"></iframe>
+        </aside>
+
+        
+
+        <!-- 🅒 NỘI DUNG CHÍNH -->
+        <main class="content">
+            <iframe id="content-frame" src="pages/aboutme.html" frameborder="0"></iframe>
+        </main>
+
+        <!-- SIDEBAR PHẢI - PHẦN MỚI -->
+        <aside class="sidebar sidebar-right">
+            <marquee direction="down" behavior="scroll" loop="-1" scrollamount="3" style="height: 100%;">
+                <div style="text-align: center; padding: 10px;">
+                    <p style="font-weight: bold; color: #333; margin: 0;">I declare that all of these solutions are my own and not copied from anyone in this class</p>
+                </div>
+            </marquee>
+        </aside>
+    </div>
+
+    <!-- 🅓 FOOTER -->
+    <footer class="footer">
+        <p class="footer-info" id="footerInfo"></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

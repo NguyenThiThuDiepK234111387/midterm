@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dự Báo Thời Tiết Việt Nam</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        padding: 20px;
+        background: linear-gradient(135deg, #f5f5f5 0%, #e8f5e9 100%);
+        min-height: 100vh;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+
+    header {
+        background: linear-gradient(135deg, #66bb6a 0%, #4CAF50 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 5px;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .subtitle {
+        font-size: 1rem;
+        opacity: 0.95;
+    }
+
+    .content {
+        padding: 30px;
+    }
+
+    /* Nút điều khiển */
+    .controls {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+    }
+
+    .sort-btn {
+        background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+        border: 2px solid #a5d6a7;
+        border-radius: 8px;
+        padding: 10px 25px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        color: #2e7d32;
+    }
+
+    .sort-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .sort-btn.active {
+        background: linear-gradient(135deg, #66bb6a 0%, #4CAF50 100%);
+        color: white;
+        border-color: #4CAF50;
+    }
+
+    /* Loading */
+    .loading {
+        text-align: center;
+        padding: 50px;
+        color: #4CAF50;
+        font-size: 18px;
+    }
+
+    .loading-spinner {
+        border: 4px solid #c8e6c9;
+        border-top: 4px solid #4CAF50;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 20px;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    /* Thông tin */
+    .info-box {
+        text-align: center;
+        padding: 15px;
+        background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+        border-radius: 8px;
+        color: #2e7d32;
+        font-weight: bold;
+        margin-bottom: 25px;
+    }
+
+    /* Bảng */
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    thead {
+        background: linear-gradient(135deg, #66bb6a 0%, #4CAF50 100%);
+        color: white;
+    }
+
+    th {
+        padding: 15px;
+        text-align: left;
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+    }
+
+    th:nth-child(1) {
+        width: 60px;
+        text-align: center;
+    }
+
+    th:nth-child(3), th:nth-child(4) {
+        text-align: center;
+        width: 140px;
+    }
+
+    tbody tr {
+        transition: all 0.3s ease;
+        border-bottom: 1px solid #e8f5e9;
+    }
+
+    tbody tr:hover {
+        transform: scale(1.005);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    td {
+        padding: 15px;
+        vertical-align: middle;
+    }
+
+    td:first-child {
+        text-align: center;
+        font-weight: bold;
+        color: #388e3c;
+    }
+
+    .city-name {
+        font-weight: bold;
+        color: #2e7d32;
+    }
+
+    .temp-low {
+        text-align: center;
+        color: #1e88e5;
+        font-weight: bold;
+    }
+
+    .temp-high {
+        text-align: center;
+        color: #e53935;
+        font-weight: bold;
+    }
+
+    .error {
+        text-align: center;
+        color: #d32f2f;
+        padding: 30px;
+        background: #ffebee;
+        border-radius: 8px;
+    }
+
+    @media (max-width: 768px) {
+        .content { padding: 15px; }
+        table { font-size: 13px; }
+        th, td { padding: 10px 8px; }
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Dự Báo Thời Tiết Việt Nam</h1>
+            <p class="subtitle">Nhiệt độ thấp nhất và cao nhất trong ngày</p>
+        </header>
+
+        <div class="content">
+            <div class="controls">
+                <button class="sort-btn active" onclick="sortTable('default')">Mặc định</button>
+                <button class="sort-btn" onclick="sortTable('low-high')">Nhiệt độ thấp → cao</button>
+                <button class="sort-btn" onclick="sortTable('high-low')">Nhiệt độ cao → thấp</button>
+            </div>
+
+            <div id="loading" class="loading">
+                <div class="loading-spinner"></div>
+                Đang tải dữ liệu thời tiết...
+            </div>
+
+            <div id="info" class="info-box" style="display:none;">
+                Tổng số tỉnh/thành: <span id="count">0</span> | Cập nhật: <span id="updateTime"></span>
+            </div>
+
+            <div id="tableContainer" style="display:none;"></div>
+
+            <div class="error" id="error" style="display:none;"></div>
+        </div>
+    </div>
+
+<script>
+const provinces = [
+  ["Hà Nội", 21.0285, 105.8542], ["TP. Hồ Chí Minh", 10.7626, 106.6602],
+  ["Đà Nẵng", 16.0471, 108.2068], ["Cần Thơ", 10.0452, 105.7469],
+  ["Hải Phòng", 20.8449, 106.6881], ["Huế", 16.4637, 107.5909],
+  ["Nha Trang", 12.2388, 109.1967], ["Đà Lạt", 11.9404, 108.4583],
+  ["Bắc Giang", 21.2810, 106.1970], ["Thanh Hóa", 19.8070, 105.7760],
+  ["Nghệ An", 18.6796, 105.6813], ["Quảng Ninh", 20.9714, 107.0448],
+  ["Nam Định", 20.4200, 106.1680], ["Vũng Tàu", 10.4114, 107.1362],
+  ["Lào Cai", 22.4800, 103.9700], ["Bình Dương", 11.3254, 106.4770],
+  ["Khánh Hòa", 12.2540, 109.1920], ["Hà Tĩnh", 18.3420, 105.9050],
+  ["Hậu Giang", 9.7833, 105.4667], ["Bạc Liêu", 9.2940, 105.7278]
+];
+
+let weatherData = [];
+let currentSort = 'default';
+
+async function loadAllWeather() {
+  const loading = document.getElementById('loading');
+  const error = document.getElementById('error');
+  const info = document.getElementById('info');
+  const tableContainer = document.getElementById('tableContainer');
+
+  loading.style.display = 'block';
+  error.style.display = 'none';
+  info.style.display = 'none';
+  tableContainer.style.display = 'none';
+
+  try {
+    const promises = provinces.map(async ([name, lat, lon]) => {
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FBangkok`;
+      const res = await fetch(url);
+      const data = await res.json();
+      if (data.daily) {
+        return {
+          name: name,
+          tempLow: data.daily.temperature_2m_min[0],
+          tempHigh: data.daily.temperature_2m_max[0]
+        };
+      }
+      return null;
+    });
+
+    const results = await Promise.all(promises);
+    weatherData = results.filter(item => item !== null);
+
+    if (weatherData.length === 0) throw new Error("Không có dữ liệu thời tiết");
+
+    loading.style.display = 'none';
+    info.style.display = 'block';
+    tableContainer.style.display = 'block';
+
+    document.getElementById('count').textContent = weatherData.length;
+    document.getElementById('updateTime').textContent = new Date().toLocaleString('vi-VN', {
+      hour: '2-digit',
+      minute: '2-digit',
+      day: '2-digit',
+      month: '2-digit'
+    });
+
+    displayTable();
+  } catch (err) {
+    loading.style.display = 'none';
+    error.style.display = 'block';
+    error.innerHTML = `${err.message}<br><small>Vui lòng thử lại sau</small>`;
+  }
+}
+
+function sortTable(type) {
+  currentSort = type;
+  document.querySelectorAll('.sort-btn').forEach(btn => btn.classList.remove('active'));
+  event.target.classList.add('active');
+  let sortedData = [...weatherData];
+  if (type === 'low-high') sortedData.sort((a, b) => a.tempLow - b.tempLow);
+  else if (type === 'high-low') sortedData.sort((a, b) => b.tempHigh - a.tempHigh);
+  displayTable(sortedData);
+}
+
+function displayTable(data = weatherData) {
+  const tableContainer = document.getElementById('tableContainer');
+  let html = `
+    <table>
+      <thead>
+        <tr>
+          <th>STT</th>
+          <th>Tỉnh/Thành phố</th>
+          <th>Nhiệt độ thấp</th>
+          <th>Nhiệt độ cao</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+  data.forEach((item, i) => {
+    html += `
+      <tr>
+        <td>${i + 1}</td>
+        <td><span class="city-name">${item.name}</span></td>
+        <td class="temp-low">${item.tempLow}°C</td>
+        <td class="temp-high">${item.tempHigh}°C</td>
+      </tr>`;
+  });
+  html += `</tbody></table>`;
+  tableContainer.innerHTML = html;
+}
+
+window.addEventListener('load', loadAllWeather);
+</script>
+</body>
+</html>

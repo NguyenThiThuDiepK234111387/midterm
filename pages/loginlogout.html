@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login/Logout</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8f5e9 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #66bb6a 0%, #4CAF50 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .login-section {
+            display: none;
+        }
+
+        .login-section.active {
+            display: block;
+        }
+
+        .form-section {
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8f4 100%);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .form-section h2 {
+            color: #2e7d32;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            color: #2e7d32;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #c8e6c9;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+
+        .form-group input.error {
+            border-color: #f44336;
+        }
+
+        .error-message {
+            color: #f44336;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, #66bb6a 0%, #4CAF50 100%);
+            color: white;
+            padding: 14px 50px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .logout-section {
+            display: none;
+            text-align: center;
+        }
+
+        .logout-section.active {
+            display: block;
+        }
+
+        .welcome-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .welcome-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .welcome-message {
+            font-size: 1.5rem;
+            color: #2e7d32;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .user-info {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .login-time {
+            font-size: 0.9rem;
+            color: #999;
+            font-style: italic;
+        }
+
+        .btn-logout {
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+            color: white;
+            padding: 14px 50px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .btn-logout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-logout:active {
+            transform: translateY(0);
+        }
+
+        .info-note {
+            margin-top: 30px;
+            padding: 15px;
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            border-radius: 5px;
+            font-size: 14px;
+            color: #856404;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px auto;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .welcome-message {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 Đăng Nhập / Đăng Xuất</h1>
+            <p class="subtitle">Login / Logout System</p>
+        </header>
+
+        <div class="content">
+            <div class="login-section" id="loginSection">
+                <div class="form-section">
+                    <h2>Đăng Nhập Hệ Thống</h2>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="username">Tên đăng nhập <span style="color: red;">*</span></label>
+                            <input type="text" id="username" required placeholder="Nhập tên đăng nhập">
+                            <span class="error-message" id="errorUsername">Vui lòng nhập tên đăng nhập</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Mật khẩu <span style="color: red;">*</span></label>
+                            <input type="password" id="password" required placeholder="Nhập mật khẩu">
+                            <span class="error-message" id="errorPassword">Vui lòng nhập mật khẩu</span>
+                        </div>
+                        <div class="btn-container">
+                            <button type="submit" class="btn-login">Đăng Nhập</button>
+                        </div>
+                    </form>
+                    <div class="info-note">
+                        <strong>💡 Thông tin demo:</strong><br>
+                        Tên đăng nhập: <strong>admin</strong><br>
+                        Mật khẩu: <strong>123456</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="logout-section" id="logoutSection">
+                <div class="welcome-box">
+                    <div class="welcome-icon">👋</div>
+                    <div class="welcome-message">Xin chào!</div>
+                    <div class="user-info">Người dùng: <strong id="displayUsername"></strong></div>
+                    <div class="login-time">Đăng nhập lúc: <span id="loginTime"></span></div>
+                </div>
+                <button class="btn-logout" onclick="logout()">Đăng Xuất</button>
+                <div class="info-note">
+                    <strong>ℹ️ Thông tin:</strong><br>
+                    Bạn đã đăng nhập thành công. Phiên đăng nhập được lưu trong localStorage.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', function() {
+            checkLoginStatus();
+        });
+
+        function checkLoginStatus() {
+            const userData = localStorage.getItem('userData');
+            
+            if (userData) {
+                const user = JSON.parse(userData);
+                showLogoutSection(user);
+            } else {
+                showLoginSection();
+            }
+        }
+
+        function showLoginSection() {
+            document.getElementById('loginSection').classList.add('active');
+            document.getElementById('logoutSection').classList.remove('active');
+        }
+
+        function showLogoutSection(user) {
+            document.getElementById('loginSection').classList.remove('active');
+            document.getElementById('logoutSection').classList.add('active');
+            
+            document.getElementById('displayUsername').textContent = user.username;
+            document.getElementById('loginTime').textContent = user.loginTime;
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            document.querySelectorAll('.error-message').forEach(msg => {
+                msg.style.display = 'none';
+            });
+            document.querySelectorAll('input').forEach(input => {
+                input.classList.remove('error');
+            });
+
+            let isValid = true;
+
+            if (!username) {
+                showError('username', 'errorUsername');
+                isValid = false;
+            }
+
+            if (!password) {
+                showError('password', 'errorPassword');
+                isValid = false;
+            }
+
+            if (!isValid) return;
+
+            if (username === 'admin' && password === '123456') {
+                const loginTime = new Date().toLocaleString('vi-VN', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+
+                const userData = {
+                    username: username,
+                    loginTime: loginTime
+                };
+
+                localStorage.setItem('userData', JSON.stringify(userData));
+
+                alert('Đăng nhập thành công! ✅');
+                showLogoutSection(userData);
+
+                document.getElementById('loginForm').reset();
+            } else {
+                alert('❌ Tên đăng nhập hoặc mật khẩu không đúng!\n\nThử lại với:\nTên: admin\nMật khẩu: 123456');
+            }
+        });
+
+        function logout() {
+            if (confirm('Bạn có chắc chắn muốn đăng xuất?')) {
+                localStorage.removeItem('userData');
+                
+                alert('Đã đăng xuất thành công! 👋');
+                
+                showLoginSection();
+            }
+        }
+
+        function showError(inputId, errorId) {
+            document.getElementById(inputId).classList.add('error');
+            document.getElementById(errorId).style.display = 'block';
+        }
+
+        document.querySelectorAll('#loginForm input').forEach(input => {
+            input.addEventListener('input', function() {
+                this.classList.remove('error');
+                const errorMsg = this.parentElement.querySelector('.error-message');
+                if (errorMsg) {
+                    errorMsg.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

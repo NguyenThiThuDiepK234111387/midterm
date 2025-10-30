@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON - JavaScript Object Notation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8f5e9 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #66bb6a 0%, #4CAF50 100%);
+            color: white;
+            padding: 35px 30px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.3rem;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            text-align: center;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        section {
+            margin-bottom: 45px;
+        }
+        
+        h2 {
+            color: #2e7d32;
+            border-bottom: 3px solid #66bb6a;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: #a4dba4;
+        }
+        
+        h3 {
+            color: #4CAF50;
+            margin: 25px 0 15px 0;
+            font-size: 1.3rem;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        ul {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            padding-left: 5px;
+        }
+
+        li strong {
+            color: #2e7d32;
+        }
+        
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            border-left: 4px solid #66bb6a;
+        }
+
+        .code-block pre {
+            margin: 0;
+            color: #e2e8f0;
+        }
+        
+        .highlight {
+            background-color: #fff3cd;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: #856404;
+            font-size: 0.95em;
+        }
+        
+        .intro-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8f4 100%);
+            border-left: 4px solid #66bb6a;
+            padding: 18px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .intro-box p {
+            margin: 0;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #fff9e6 0%, #fff3cc 100%);
+            border-left: 4px solid #ffa726;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .info-box strong {
+            color: #e65100;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .step-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 5px solid #2196f3;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .step-box h4 {
+            color: #01579b;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .step-box p {
+            margin-bottom: 10px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 4px solid #2196f3;
+            padding: 18px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .highlight-box p {
+            margin: 0;
+            color: #0d47a1;
+            font-style: italic;
+        }
+        
+        .demo-section {
+            background: linear-gradient(135deg, #f1f8f4 0%, #e8f5e9 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid #4CAF50;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .demo-section h2 {
+            margin-top: 0;
+        }
+
+        .demo-section h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        
+        .button-group {
+            margin: 20px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #66bb6a 0%, #4CAF50 100%);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        
+        button:hover {
+            background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .demo-result {
+            margin-top: 20px;
+            padding: 18px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #a4dba4;
+            min-height: 60px;
+            transition: all 0.3s ease;
+        }
+
+        .demo-result:empty::before {
+            content: "Kết quả sẽ hiển thị ở đây...";
+            color: #999;
+            font-style: italic;
+        }
+
+        .demo-result p {
+            margin-bottom: 8px;
+        }
+
+        .demo-result p:last-child {
+            margin-bottom: 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 25px 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        table th {
+            background: linear-gradient(135deg, #66bb6a 0%, #4CAF50 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        table td {
+            padding: 15px;
+            border-bottom: 1px solid #e8f5e9;
+        }
+        
+        table tr:nth-child(even) {
+            background: #f1f8f4;
+        }
+
+        table tr:hover {
+            background: #e8f5e9;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 25px 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .comparison-table th {
+            background: linear-gradient(135deg, #66bb6a 0%, #4CAF50 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e8f5e9;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background: #f1f8f4;
+        }
+
+        .comparison-table tr:hover {
+            background: #e8f5e9;
+        }
+
+        .result-card {
+            background: #f5f5f5;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .result-card strong {
+            color: #2e7d32;
+        }
+
+        .stats-box {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            color: white;
+        }
+
+        .stats-box h3 {
+            margin: 0 0 10px 0;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .stats-box .big-number {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .stats-box p {
+            margin: 5px 0;
+            font-size: 0.95rem;
+        }
+
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .pros, .cons {
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .pros {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left: 4px solid #66bb6a;
+        }
+
+        .cons {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            border-left: 4px solid #ef5350;
+        }
+
+        .pros h4, .cons h4 {
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .pros h4 {
+            color: #2e7d32;
+        }
+
+        .cons h4 {
+            color: #c62828;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+            
+            .comparison-table,
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .pros-cons {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>JSON - JavaScript Object Notation</h1>
+            <p class="subtitle">Định dạng trao đổi dữ liệu nhẹ và hiệu quả cho ứng dụng web hiện đại</p>
+        </header>
+        
+        <div class="content">
+            <!-- Phần 1: Giới thiệu -->
+            <section id="introduction">
+                <h2>Giới Thiệu Về JSON</h2>
+                
+                <div class="intro-box">
+                    <p>
+                        JSON (JavaScript Object Notation) là một định dạng dữ liệu văn bản nhẹ, 
+                        dễ đọc và dễ viết cho cả con người và máy tính. JSON được sử dụng rộng rãi để trao đổi 
+                        dữ liệu giữa server và client trong các ứng dụng web hiện đại, API RESTful, và lưu trữ cấu hình.
+                    </p>
+                </div>
+
+                <p>JSON được phát triển dựa trên cú pháp đối tượng JavaScript nhưng hoàn toàn độc lập với ngôn ngữ lập trình. Hầu hết các ngôn ngữ lập trình hiện đại như Python, Java, PHP, C#, và Ruby đều hỗ trợ phân tích (parse) và tạo (generate) dữ liệu JSON một cách dễ dàng và hiệu quả.</p>
+
+                <h3>Đặc điểm chính của JSON</h3>
+                <ul>
+                    <li><strong>Nhẹ và đơn giản:</strong> Cú pháp ngắn gọn, dễ hiểu và dễ triển khai trong các dự án</li>
+                    <li><strong>Độc lập ngôn ngữ:</strong> Có thể sử dụng với JavaScript, Python, Java, PHP, C#, và nhiều ngôn ngữ khác</li>
+                    <li><strong>Dễ parse:</strong> Máy tính có thể phân tích và tạo JSON một cách nhanh chóng với hiệu suất cao</li>
+                    <li><strong>Có cấu trúc rõ ràng:</strong> Sử dụng cặp key-value (khóa-giá trị) dễ quản lý và mở rộng</li>
+                    <li><strong>Hỗ trợ nested data:</strong> Có thể lồng các đối tượng và mảng bên trong nhau để biểu diễn dữ liệu phức tạp</li>
+                    <li><strong>Phổ biến rộng rãi:</strong> Là tiêu chuẩn de facto cho việc trao đổi dữ liệu trong web development</li>
+                </ul>
+            </section>
+
+            <!-- Phần 2: Cấu trúc JSON -->
+            <section id="json-structure">
+                <h2>Cấu Trúc Của JSON</h2>
+                
+                <h3>Hai cấu trúc chính</h3>
+                <p>JSON được xây dựng trên hai cấu trúc dữ liệu phổ biến và mạnh mẽ:</p>
+                <ul>
+                    <li><strong>Object (Đối tượng):</strong> Tập hợp các cặp key-value (khóa-giá trị), được bao bọc bởi dấu ngoặc nhọn <span class="highlight">{ }</span>. Key phải là chuỗi, value có thể là bất kỳ kiểu dữ liệu JSON hợp lệ nào.</li>
+                    <li><strong>Array (Mảng):</strong> Danh sách các giá trị được sắp xếp theo thứ tự, được bao bọc bởi dấu ngoặc vuông <span class="highlight">[ ]</span>. Các giá trị trong mảng có thể có kiểu dữ liệu khác nhau.</li>
+                </ul>
+
+                <h3>Cú pháp cơ bản của JSON</h3>
+                <p>Cú pháp JSON rất đơn giản và tuân theo các quy tắc nghiêm ngặt để đảm bảo tính nhất quán:</p>
+                <div class="code-block"><pre>{
+    "key1": "value1",
+    "key2": 123,
+    "key3": [ "item1", "item2", "item3" ],
+    "key4": {
+        "nestedKey": "nestedValue"
+    }
+}</pre></div>
+
+                <h3>Ví dụ JSON Object (Đối tượng)</h3>
+                <p>Dưới đây là ví dụ về một đối tượng JSON chứa thông tin đầy đủ của một sinh viên, bao gồm cả dữ liệu lồng nhau (nested data):</p>
+                <div class="code-block"><pre>{
+    "maSV": "K234111387",
+    "hoTen": "Nguyễn Thị Thu Diệp",
+    "namSinh": 2005,
+    "lop": "K234111E",
+    "email": "diepntt23411e@st.uel.edu.vn",
+    "isHocBong": true,
+    "diaChi": {
+        "thanhPho": "TP. Hồ Chí Minh",
+        "quan": "Quận 1",
+        "phuong": "Phường Bến Nghé"
+    },
+    "monHoc": ["Lập trình Web", "Cơ sở dữ liệu", "Mạng máy tính"],
+    "diem": {
+        "diemTB": 8.5,
+        "xepLoai": "Giỏi"
+    }
+}</pre></div>
+
+                <h3>Ví dụ JSON Array (Mảng)</h3>
+                <p>Mảng JSON chứa danh sách nhiều sinh viên, mỗi sinh viên là một đối tượng với các thuộc tính riêng:</p>
+                <div class="code-block"><pre>[
+    {
+        "id": 1,
+        "maSV": "K234111387",
+        "hoTen": "Nguyễn Thị Thu Diệp",
+        "lop": "K234111E",
+        "diemTB": 8.5
+    },
+    {
+        "id": 2,
+        "maSV": "K234111388",
+        "hoTen": "Trần Văn An",
+        "lop": "K234111E",
+        "diemTB": 7.8
+    },
+    {
+        "id": 3,
+        "maSV": "K234111389",
+        "hoTen": "Lê Thị Bích",
+        "lop": "K234111F",
+        "diemTB": 9.0
+    }
+]</pre></div>
+
+                <h3>Các kiểu dữ liệu trong JSON</h3>
+                <p>JSON hỗ trợ 6 kiểu dữ liệu cơ bản, mỗi kiểu có cú pháp và quy tắc riêng:</p>
+                <ul>
+                    <li><strong>String (Chuỗi):</strong> <span class="highlight">"text"</span> - Văn bản phải được đặt trong dấu ngoặc kép. Ví dụ: "Nguyễn Văn A", "email@example.com"</li>
+                    <li><strong>Number (Số):</strong> <span class="highlight">123</span>, <span class="highlight">45.67</span>, <span class="highlight">-10</span> - Số nguyên hoặc số thực, không có dấu ngoặc. Ví dụ: 2005, 8.5, -3.14</li>
+                    <li><strong>Boolean (Logic):</strong> <span class="highlight">true</span> hoặc <span class="highlight">false</span> - Giá trị đúng/sai (viết thường). Ví dụ: true, false</li>
+                    <li><strong>Null:</strong> <span class="highlight">null</span> - Giá trị rỗng/không tồn tại (viết thường). Ví dụ: null</li>
+                    <li><strong>Object (Đối tượng):</strong> <span class="highlight">{ "key": "value" }</span> - Tập hợp các cặp key-value. Ví dụ: {"name": "An", "age": 20}</li>
+                    <li><strong>Array (Mảng):</strong> <span class="highlight">[ "value1", "value2" ]</span> - Danh sách các giá trị. Ví dụ: [1, 2, 3], ["a", "b", "c"]</li>
+                </ul>
+
+                <div class="info-box">
+                    <strong>Lưu ý quan trọng về cú pháp JSON:</strong>
+                    <ul style="margin-top: 10px; list-style-type: disc;">
+                        <li>Tên key (khóa) PHẢI được đặt trong dấu ngoặc kép, không được bỏ qua</li>
+                        <li>String (chuỗi) PHẢI dùng dấu ngoặc kép " ", không được dùng dấu ngoặc đơn ' '</li>
+                        <li>Không được có dấu phẩy ở phần tử cuối cùng trong object hoặc array</li>
+                        <li>Không được có comment (chú thích) trong JSON chuẩn</li>
+                        <li>Giá trị boolean và null phải viết thường (true, false, null) chứ không phải True, False, Null</li>
+                        <li>Số không được bắt đầu bằng số 0 (trừ 0 đứng một mình hoặc 0.x)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Phần 3: Cách đọc JSON -->
+            <section id="reading-json">
+                <h2>Cách Đọc Danh Sách Dữ Liệu Trong JSON</h2>
+
+                <p>Để sử dụng dữ liệu JSON trong JavaScript, chúng ta cần thực hiện các bước chuyển đổi và truy xuất dữ liệu một cách có hệ thống. Quá trình này bao gồm 3 bước chính sau đây:</p>
+
+                <div class="step-box">
+                    <h4>Bước 1: Chuyển đổi JSON String thành Object JavaScript</h4>
+                    <p>Sử dụng phương thức <span class="highlight">JSON.parse()</span> để chuyển đổi chuỗi JSON (JSON string) thành đối tượng JavaScript có thể sử dụng và thao tác được. Đây là bước đầu tiên và quan trọng nhất trong việc xử lý dữ liệu JSON.</p>
+                    <div class="code-block"><pre>// Dữ liệu JSON dạng chuỗi (string) - thường nhận từ API hoặc file
+let jsonString = '[{"id":1,"name":"A"},{"id":2,"name":"B"}]';
+
+// Chuyển đổi JSON string thành JavaScript object/array
+let data = JSON.parse(jsonString);
+
+// Bây giờ data là một array có thể sử dụng bình thường
+console.log(data);          // [Object, Object]
+console.log(data.length);   // 2
+console.log(typeof data);   // "object"</pre></div>
+                </div>
+
+                <div class="step-box">
+                    <h4>Bước 2: Truy cập dữ liệu từ Object</h4>
+                    <p>Có hai cách chính để truy cập thuộc tính (property) của một đối tượng JavaScript. Mỗi cách có ưu điểm riêng tùy thuộc vào tình huống sử dụng:</p>
+                    <div class="code-block"><pre>// Giả sử đã parse JSON thành object
+let sinhVien = {
+    "maSV": "K234111387",
+    "hoTen": "Nguyễn Thị Thu Diệp",
+    "diemTB": 8.5
+};
+
+// Cách 1: Dùng dấu chấm (dot notation) - Khuyến nghị cho hầu hết trường hợp
+console.log(sinhVien.maSV);     // "K234111387"
+console.log(sinhVien.hoTen);    // "Nguyễn Thị Thu Diệp"
+console.log(sinhVien.diemTB);   // 8.5
+
+// Cách 2: Dùng dấu ngoặc vuông (bracket notation) - Hữu ích cho key động
+console.log(sinhVien["maSV"]);  // "K234111387"
+console.log(sinhVien["hoTen"]); // "Nguyễn Thị Thu Diệp"
+
+// Bracket notation đặc biệt hữu ích khi tên key là biến hoặc có ký tự đặc biệt
+let key = "diemTB";
+console.log(sinhVien[key]);     // 8.5
+
+// Truy cập object lồng nhau (nested object)
+let sv = {
+    "hoTen": "An",
+    "diaChi": {
+        "thanhPho": "TP. HCM",
+        "quan": "Quận 1"
+    }
+};
+console.log(sv.diaChi.thanhPho);  // "TP. HCM"</pre></div>
+                </div>
+
+                <div class="step-box">
+                    <h4>Bước 3: Duyệt qua danh sách (Array)</h4>
+                    <p>Khi làm việc với mảng JSON, có nhiều cách để lặp qua từng phần tử. Mỗi phương pháp có ưu điểm và trường hợp sử dụng riêng:</p>
+                    <div class="code-block"><pre>// Dữ liệu mảng JSON đã được parse
+let danhSach = [
+    {"id": 1, "name": "An", "diem": 8.5},
+    {"id": 2, "name": "Bình", "diem": 7.8},
+    {"id": 3, "name": "Chi", "diem": 9.0}
+];
+
+// ===== Cách 1: Vòng lặp for truyền thống =====
+// Ưu điểm: Có thể kiểm soát chỉ số (index), dễ break/continue
+// Sử dụng khi: Cần index, cần dừng giữa chừng, cần bỏ qua phần tử
+for (let i = 0; i < danhSach.length; i++) {
+    console.log("Sinh viên " + (i+1) + ": " + danhSach[i].name);
+    console.log("Điểm: " + danhSach[i].diem);
+}
+
+// ===== Cách 2: Vòng lặp forEach =====
+// Ưu điểm: Code ngắn gọn, rõ ràng, dễ đọc nhất
+// Sử dụng khi: Duyệt qua tất cả phần tử, không cần break
+danhSach.forEach(function(item, index) {
+    console.log("Sinh viên " + (index+1) + ": " + item.name);
+    console.log("Điểm: " + item.diem);
+});
+
+// ===== Cách 3: Vòng lặp for...of (ES6+) =====
+// Ưu điểm: Cú pháp đơn giản, hiện đại, dễ đọc
+// Sử dụng khi: Chỉ cần giá trị, không cần index
+for (let item of danhSach) {
+    console.log("Tên: " + item.name);
+    console.log("Điểm: "
